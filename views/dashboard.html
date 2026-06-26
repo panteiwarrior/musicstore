@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Music Store</title>
+  <!-- Absolute path from root — required for Vercel to resolve correctly -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- -------------------------------------------------------
+       TOP BAR: Brand + User Info + Logout
+       ------------------------------------------------------- -->
+  <header class="topbar">
+    <span class="topbar__brand">Music Store ♩</span>
+
+    <div class="topbar__user">
+      <!-- Populated by main.js via /session-info -->
+      <span class="topbar__name" id="dashTopName"></span>
+      <span class="topbar__role" id="dashRole"></span>
+      <a href="/logout">
+        <button class="btn-logout" type="button">Sign Out</button>
+      </a>
+    </div>
+  </header>
+
+  <!-- -------------------------------------------------------
+       DASHBOARD MAIN CONTENT
+       ------------------------------------------------------- -->
+  <main class="dashboard-main">
+
+    <!-- Welcome Section -->
+    <section class="dashboard-welcome">
+      <!-- Populated by main.js -->
+      <h1 class="dashboard-welcome__greeting" id="dashGreeting">Loading…</h1>
+      <p class="dashboard-welcome__sub" id="dashSub"></p>
+    </section>
+
+    <!-- Placeholder Panel — replace with real modules in future phases -->
+    <div class="dashboard-panel">
+      <span class="dashboard-panel__icon" aria-hidden="true">♪</span>
+      <p>
+        Dashboard modules will appear here.<br />
+        This area is reserved for future features (student records, schedules, inventory, etc.).
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Absolute path from root — required for Vercel to resolve correctly -->
+  <script src="/js/main.js"></script>
+  <script>
+    // Sync top-bar name with greeting once session data loads
+    const greetingEl = document.getElementById("dashGreeting");
+    const topNameEl = document.getElementById("dashTopName");
+
+    // Observer watches for greeting text update by main.js, then copies display name to topbar
+    const observer = new MutationObserver(function () {
+      const text = greetingEl.textContent;
+      if (text && text !== "Loading…") {
+        // Extract name from "Hello, [Name]."
+        const match = text.match(/Hello, (.+)\./);
+        if (match) topNameEl.textContent = match[1];
+        observer.disconnect();
+      }
+    });
+    observer.observe(greetingEl, { childList: true, subtree: true, characterData: true });
+  </script>
+
+</body>
+</html>

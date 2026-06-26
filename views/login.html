@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Login — Music Store</title>
+  <!-- Absolute path from root — required for Vercel to resolve correctly -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="login-page">
+
+  <!-- -------------------------------------------------------
+       LOGIN CARD
+       ------------------------------------------------------- -->
+  <div class="login-card" role="main">
+
+    <!-- Card Header: Branding -->
+    <div class="login-card__header">
+      <p class="login-card__store-name">Music Store</p>
+      <p class="login-card__subtitle">Staff Portal</p>
+    </div>
+
+    <!-- Decorative divider with music note glyph -->
+    <div class="divider" aria-hidden="true">
+      <span class="divider__glyph">♩</span>
+    </div>
+
+    <!-- Card Body: Login Form -->
+    <div class="login-card__body">
+      <form id="loginForm" novalidate>
+
+        <!-- Username Field -->
+        <div class="field">
+          <label class="field__label" for="username">Username</label>
+          <input
+            class="field__input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
+        </div>
+
+        <!-- Password Field -->
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input
+            class="field__input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button class="btn-login" type="submit" id="submitBtn">
+          Sign In
+        </button>
+
+        <!-- Error Message Box (hidden until needed) -->
+        <div class="login-error" id="loginError" role="alert" aria-live="polite"></div>
+
+      </form>
+    </div>
+    <!-- /login-card__body -->
+
+  </div>
+  <!-- /login-card -->
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    &copy; <span id="footerYear"></span> Music Store. Staff access only.
+  </footer>
+
+  <!-- Absolute path from root — required for Vercel to resolve correctly -->
+  <script src="/js/main.js"></script>
+  <script>
+    // Inject current year into footer
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

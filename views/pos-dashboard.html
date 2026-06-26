@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS — Music Store</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- QuaggaJS: camera-based barcode scanning (Vercel-safe CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="dashboard-page">
+
+  <!-- -------------------------------------------------------
+       TOPBAR
+       ------------------------------------------------------- -->
+  <header class="topbar">
+    <span class="topbar__brand">Music Store ♩ — POS</span>
+    <div class="topbar__user">
+      <span class="topbar__name" id="topName"></span>
+      <span class="topbar__role" id="topRole"></span>
+      <a href="/admin"><button class="btn btn--ghost btn--sm" type="button">← Dashboard</button></a>
+      <a href="/logout"><button class="btn btn--ghost btn--sm" type="button">Sign Out</button></a>
+    </div>
+  </header>
+
+  <!-- -------------------------------------------------------
+       POS LAYOUT: Two-column (Scanner+Search | Cart)
+       ------------------------------------------------------- -->
+  <div class="pos-layout">
+
+    <!-- =====================================================
+         LEFT PANEL: Item Lookup
+         ===================================================== -->
+    <div class="pos-left">
+
+      <!-- Barcode scan input -->
+      <div class="pos-section">
+        <h2 class="pos-section__title">Scan / Search</h2>
+
+        <div class="pos-scan-row">
+          <input
+            class="field__input pos-scan-input"
+            type="text"
+            id="barcodeInput"
+            placeholder="Scan barcode or type SKU…"
+            autocomplete="off"
+            autofocus
+          />
+          <button class="btn btn--primary" id="scanLookupBtn">Look Up</button>
+        </div>
+
+        <div class="pos-camera-row">
+          <button class="btn btn--ghost btn--sm" id="cameraToggleBtn">📷 Use Camera Scanner</button>
+        </div>
+
+        <!-- Camera viewfinder (hidden until toggled) -->
+        <div class="pos-camera" id="cameraContainer" style="display:none">
+          <div id="cameraViewport"></div>
+          <button class="btn btn--ghost btn--sm" id="cameraStopBtn" style="margin-top:0.5rem">Stop Camera</button>
+        </div>
+
+        <!-- Scanned item preview -->
+        <div class="pos-item-preview" id="itemPreview" style="display:none">
+          <div class="pos-item-preview__info">
+            <span class="pos-item-preview__name" id="previewName"></span>
+            <span class="pos-item-preview__price" id="previewPrice"></span>
+            <span class="pos-item-preview__stock" id="previewStock"></span>
+          </div>
+          <div class="pos-item-preview__add">
+            <input class="field__input pos-qty-input" type="number" id="previewQty" value="1" min="1" />
+            <button class="btn btn--primary" id="addToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="pos-lookup-error" id="lookupError" style="display:none"></div>
+      </div>
+
+      <!-- Sales log shortcut (admin only) -->
+      <div class="pos-section" id="salesLogSection" style="display:none">
+        <h2 class="pos-section__title">Today's Summary</h2>
+        <div class="info-grid pos-stats-grid">
+          <div class="info-card">
+            <div class="info-card__value" id="statDailySales">—</div>
+            <div class="info-card__label">Sales Today</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card__value" id="statDailyTx">—</div>
+            <div class="info-card__label">Transactions</div>
+          </div>
+        </div>
+        <a href="/inventory" class="btn btn--ghost btn--sm" style="display:inline-block;margin-top:0.5rem">View Inventory</a>
+      </div>
+
+    </div>
+
+    <!-- =====================================================
+         RIGHT PANEL: Cart & Checkout
+         ===================================================== -->
+    <div class="pos-right">
+
+      <div class="pos-section pos-cart-section">
+        <div class="pos-cart-header">
+          <h2 class="pos-section__title">Cart</h2>
+          <button class="btn btn--ghost btn--sm" id="clearCartBtn">Clear</button>
+        </div>
+
+        <!-- Cart line items -->
+        <div class="pos-cart-items" id="cartItems">
+          <p class="pos-cart-empty" id="cartEmpty">No items yet. Scan a product to begin.</p>
+        </div>
+
+        <!-- Totals -->
+        <div class="pos-totals">
+          <div class="pos-totals__row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₱0.00</span>
+          </div>
+          <div class="pos-totals__row">
+            <span>Discount (₱)</span>
+            <input class="field__input pos-discount-input" type="number" id="discountInput" value="0" min="0" />
+          </div>
+          <div class="pos-totals__row pos-totals__row--total">
+            <span>Total</span>
+            <span id="cartTotal">₱0.00</span>
+          </div>
+        </div>
+
+        <!-- Payment method -->
+        <div class="field" style="margin-top:1rem">
+          <label class="field__label" for="paymentMethod">Payment Method</label>
+          <select class="field__input" id="paymentMethod">
+            <option value="cash">Cash</option>
+            <option value="card">Card</option>
+            <option value="gcash">GCash</option>
+            <option value="maya">Maya</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Cash tendered (shown only for cash payment) -->
+        <div class="field" id="tenderedField">
+          <label class="field__label" for="amountTendered">Amount Tendered (₱)</label>
+          <input class="field__input" type="number" id="amountTendered" value="0" min="0" />
+          <p class="pos-change" id="changeDisplay" style="display:none">Change: <strong id="changeAmt"></strong></p>
+        </div>
+
+        <div id="checkoutError" class="form-error" style="display:none"></div>
+
+        <button class="btn btn--primary pos-checkout-btn" id="checkoutBtn" disabled>
+          Process Sale
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- -------------------------------------------------------
+       RECEIPT MODAL
+       ------------------------------------------------------- -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal modal--receipt">
+      <div class="modal__header">
+        <h2 class="modal__title">Receipt</h2>
+        <button class="modal__close" id="receiptClose">✕</button>
+      </div>
+      <div class="modal__body" id="receiptBody">
+        <!-- Populated by pos.js after checkout -->
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="receiptClose2">Close</button>
+        <button class="btn btn--primary" id="receiptPrintBtn">🖨 Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/pos.js"></script>
+</body>
+</html>

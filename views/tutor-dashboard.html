@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Dashboard — Music Store</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <span class="topbar__brand">Music Store ♩</span>
+    <div class="topbar__user">
+      <span class="topbar__name" id="topName"></span>
+      <span class="topbar__role">Music Tutor</span>
+      <a href="/logout"><button class="btn btn--ghost btn--sm" type="button">Sign Out</button></a>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <span class="sidebar__label">My Portal</span>
+      <button class="sidebar__link is-active" data-tab="overview">Overview</button>
+      <button class="sidebar__link" data-tab="packages">Lesson Packages</button>
+      <button class="sidebar__link" data-tab="rooms">Rooms</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- OVERVIEW TAB -->
+      <section class="content__section is-active" id="tab-overview">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title" id="tutorGreeting">Loading…</h1>
+            <p class="page-header__sub">Music Tutor — Staff Portal</p>
+          </div>
+        </div>
+
+        <div class="info-grid" id="tutorInfoGrid">
+          <div class="info-card">
+            <div class="info-card__value" id="tutorPackageCount">—</div>
+            <div class="info-card__label">Active Packages</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card__value" id="tutorRoomCount">—</div>
+            <div class="info-card__label">Rooms Available</div>
+          </div>
+        </div>
+
+        <div class="empty-state">
+          <span class="empty-state__icon">♪</span>
+          Lesson scheduling and student records will appear here in a future update.
+        </div>
+      </section>
+
+      <!-- LESSON PACKAGES TAB (view only) -->
+      <section class="content__section" id="tab-packages">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Lesson Packages</h1>
+            <p class="page-header__sub">Current offerings — contact admin to make changes.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Package</th><th>Instrument</th><th>Sessions</th><th>Duration</th><th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="tutorPkgBody">
+              <tr><td colspan="5" style="padding:2rem;text-align:center;color:#a3a3a3">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ROOMS TAB (view only) -->
+      <section class="content__section" id="tab-rooms">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Rooms</h1>
+            <p class="page-header__sub">Room availability — contact admin to book.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Room</th><th>Capacity</th><th>Equipment</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tutorRoomBody">
+              <tr><td colspan="4" style="padding:2rem;text-align:center;color:#a3a3a3">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/tutor.js"></script>
+
+</body>
+</html>

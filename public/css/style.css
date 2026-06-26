@@ -1,0 +1,1503 @@
+/* -------------------------------------------------------
+   STYLE: Global
+   Palette: #ffffff (white), #000000 (black), #a3a3a3 (mid-grey)
+   ------------------------------------------------------- */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------
+   LAYOUT: Login Page
+   ------------------------------------------------------- */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  padding: 1.5rem;
+}
+
+/* --- Login Card --- */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+}
+
+/* --- Card Header --- */
+.login-card__header {
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #000000;
+}
+
+.login-card__store-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 0.3rem;
+}
+
+.login-card__subtitle {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+}
+
+/* Music note divider — signature design element */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 2rem 0;
+  color: #a3a3a3;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #a3a3a3;
+}
+
+.divider__glyph {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* --- Card Body --- */
+.login-card__body {
+  padding: 1.75rem 2rem 2rem;
+}
+
+/* -------------------------------------------------------
+   FORM ELEMENTS
+   ------------------------------------------------------- */
+
+/* --- Field Group --- */
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 0.45rem;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #000000;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  -webkit-appearance: none;
+}
+
+.field__input::placeholder {
+  color: #a3a3a3;
+}
+
+.field__input:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.field__input.is-error {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Submit Button --- */
+.btn-login {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  margin-top: 1.5rem;
+}
+
+.btn-login:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.btn-login:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- Error Message --- */
+.login-error {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #000000;
+  font-size: 0.85rem;
+  color: #000000;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.login-error.is-visible {
+  display: block;
+}
+
+/* --- Loading State on Button --- */
+.btn-login.is-loading {
+  opacity: 0.7;
+  cursor: wait;
+  letter-spacing: 0.05em;
+}
+
+/* -------------------------------------------------------
+   LAYOUT: Dashboard Page
+   ------------------------------------------------------- */
+
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* --- Top Bar --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #000000;
+}
+
+.topbar__brand {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar__name {
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.topbar__role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #a3a3a3;
+  color: #a3a3a3;
+}
+
+.topbar__role--admin {
+  border-color: #000000;
+  color: #000000;
+}
+
+.btn-logout {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid #000000;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  color: #000000;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-logout:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* --- Dashboard Main Content --- */
+.dashboard-main {
+  padding: 3rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.dashboard-welcome {
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-welcome__greeting {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #000000;
+  margin-bottom: 0.35rem;
+}
+
+.dashboard-welcome__sub {
+  font-size: 0.9rem;
+  color: #a3a3a3;
+}
+
+/* --- Placeholder Panel --- */
+.dashboard-panel {
+  border: 1px solid #a3a3a3;
+  padding: 2rem;
+  text-align: center;
+  color: #a3a3a3;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dashboard-panel__icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* -------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------- */
+
+.site-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #a3a3a3;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #a3a3a3;
+  letter-spacing: 0.04em;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE: Mobile
+   ------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .login-card {
+    border-left: none;
+    border-right: none;
+    max-width: 100%;
+  }
+
+  .login-card__header,
+  .login-card__body {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .topbar {
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dashboard-main {
+    padding: 2rem 1rem;
+  }
+}
+
+/* -------------------------------------------------------
+   ACCESSIBILITY: Reduced Motion
+   ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+/* -------------------------------------------------------
+   DASHBOARD LAYOUT
+   ------------------------------------------------------- */
+
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* --- Topbar --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+  border-bottom: 1px solid #000000;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar__brand {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar__name {
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.topbar__role {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #000000;
+  padding: 0.2rem 0.55rem;
+}
+
+.topbar__role--admin {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* --- Dashboard Body: Sidebar + Content --- */
+.dashboard-body {
+  display: flex;
+  flex: 1;
+}
+
+/* --- Sidebar Nav --- */
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid #000000;
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+
+.sidebar__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+  padding: 0 1.25rem;
+  margin-bottom: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.sidebar__label:first-child {
+  margin-top: 0;
+}
+
+.sidebar__link {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.85rem;
+  color: #000000;
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.15s;
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.sidebar__link:hover {
+  background: #f5f5f5;
+}
+
+.sidebar__link.is-active {
+  border-left-color: #000000;
+  font-weight: 600;
+  background: #f5f5f5;
+}
+
+/* --- Main Content Area --- */
+.content {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  min-width: 0;
+}
+
+.content__section {
+  display: none;
+}
+
+.content__section.is-active {
+  display: block;
+}
+
+/* -------------------------------------------------------
+   PAGE HEADER
+   ------------------------------------------------------- */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.page-header__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #000000;
+  margin-bottom: 0.2rem;
+}
+
+.page-header__sub {
+  font-size: 0.82rem;
+  color: #a3a3a3;
+}
+
+/* -------------------------------------------------------
+   BUTTONS
+   ------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: 1px solid #000000;
+  transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: #000000;
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: #333333;
+}
+
+.btn--ghost {
+  background: #ffffff;
+  color: #000000;
+}
+
+.btn--ghost:hover {
+  background: #f5f5f5;
+}
+
+.btn--danger {
+  background: #ffffff;
+  color: #cc0000;
+  border-color: #cc0000;
+}
+
+.btn--danger:hover {
+  background: #cc0000;
+  color: #ffffff;
+}
+
+.btn--sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+/* -------------------------------------------------------
+   TABLE
+   ------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #000000;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  color: #000000;
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: #fafafa;
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* -------------------------------------------------------
+   BADGES / STATUS CHIPS
+   ------------------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+}
+
+.badge--available   { color: #2a7a2a; }
+.badge--occupied    { color: #cc6600; }
+.badge--maintenance { color: #cc0000; }
+.badge--low_stock   { color: #cc6600; }
+.badge--out_of_stock{ color: #cc0000; }
+.badge--active      { color: #2a7a2a; }
+.badge--inactive    { color: #a3a3a3; }
+.badge--instrument  { color: #000000; }
+.badge--accessory   { color: #555555; }
+.badge--other       { color: #a3a3a3; }
+
+/* -------------------------------------------------------
+   EMPTY STATE
+   ------------------------------------------------------- */
+
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #a3a3a3;
+  font-size: 0.85rem;
+  border: 1px dashed #a3a3a3;
+}
+
+.empty-state__icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* -------------------------------------------------------
+   MODAL
+   ------------------------------------------------------- */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.modal {
+  background: #ffffff;
+  border: 1px solid #000000;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #000000;
+}
+
+.modal__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #a3a3a3;
+  line-height: 1;
+  padding: 0.1rem 0.3rem;
+}
+
+.modal__close:hover {
+  color: #000000;
+}
+
+.modal__body {
+  padding: 1.5rem;
+}
+
+.modal__footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* -------------------------------------------------------
+   FORM FIELDS (inside modals)
+   ------------------------------------------------------- */
+
+.form-field {
+  margin-bottom: 1.1rem;
+}
+
+.form-field:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 0.4rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-hint {
+  font-size: 0.72rem;
+  color: #a3a3a3;
+  margin-top: 0.3rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* -------------------------------------------------------
+   TOAST NOTIFICATION
+   ------------------------------------------------------- */
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: #000000;
+  color: #ffffff;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  border: 1px solid #000000;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--error {
+  background: #cc0000;
+  border-color: #cc0000;
+}
+
+/* -------------------------------------------------------
+   TUTOR DASHBOARD — Info Cards
+   ------------------------------------------------------- */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.info-card {
+  border: 1px solid #000000;
+  padding: 1.25rem;
+}
+
+.info-card__value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.info-card__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+}
+
+/* -------------------------------------------------------
+   CONFIRM DIALOG (delete confirmation)
+   ------------------------------------------------------- */
+
+.confirm-text {
+  font-size: 0.9rem;
+  color: #000000;
+  margin-bottom: 0.5rem;
+}
+
+.confirm-sub {
+  font-size: 0.82rem;
+  color: #a3a3a3;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE
+   ------------------------------------------------------- */
+
+@media (max-width: 680px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Filter Bar
+   ------------------------------------------------------- */
+
+.filter-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.filter-bar__select {
+  width: auto;
+  min-width: 160px;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Status Badges
+   ------------------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #a3a3a3;
+  color: #a3a3a3;
+}
+
+.badge--ok {
+  border-color: #000000;
+  color: #000000;
+}
+
+.badge--warn {
+  border-color: #b36b00;
+  color: #b36b00;
+  background-color: #fff9f0;
+}
+
+.badge--danger {
+  border-color: #cc0000;
+  color: #cc0000;
+  background-color: #fff5f5;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Table Row Highlights
+   ------------------------------------------------------- */
+
+.row--warn td { background-color: #fffbf0; }
+.row--danger td { background-color: #fff5f5; }
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Form Error
+   ------------------------------------------------------- */
+
+.form-error {
+  font-size: 0.82rem;
+  color: #cc0000;
+  border: 1px solid #cc0000;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
+  background-color: #fff5f5;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Danger Button
+   ------------------------------------------------------- */
+
+.btn--danger {
+  background-color: #ffffff;
+  color: #cc0000;
+  border: 1px solid #cc0000;
+}
+
+.btn--danger:hover {
+  background-color: #cc0000;
+  color: #ffffff;
+}
+
+.btn--xs {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Shared — Section Title
+   ------------------------------------------------------- */
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Sidebar nav links (anchor-based, not tab-based)
+   ------------------------------------------------------- */
+
+a.sidebar__link--nav {
+  display: block;
+  text-decoration: none;
+  color: #000000;
+  font-size: 0.82rem;
+  padding: 0.6rem 1rem;
+  border-left: 2px solid transparent;
+  transition: background-color 0.1s;
+}
+
+a.sidebar__link--nav:hover {
+  background-color: #f5f5f5;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Inventory — Barcode Panel
+   ------------------------------------------------------- */
+
+.barcode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.barcode-panel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.barcode-panel__controls .field {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+.barcode-panel__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  padding-bottom: 0;
+}
+
+.barcode-panel__display {
+  border: 1px solid #a3a3a3;
+  padding: 1.5rem;
+  min-height: 140px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.barcode-panel__placeholder {
+  color: #a3a3a3;
+  font-size: 0.85rem;
+  align-self: center;
+  margin: auto;
+}
+
+.barcode-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.barcode-svg {
+  display: block;
+}
+
+.barcode-item__name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  max-width: 160px;
+}
+
+.barcode-item__code {
+  font-size: 0.65rem;
+  color: #a3a3a3;
+  font-family: monospace;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Inventory — Low-Stock Alerts Summary Banner
+   ------------------------------------------------------- */
+
+.alerts-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #b36b00;
+  background-color: #fff9f0;
+  margin-bottom: 1rem;
+}
+
+.alerts-summary__count {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #b36b00;
+}
+
+.alerts-summary__label {
+  font-size: 0.82rem;
+  color: #b36b00;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Layout
+   ------------------------------------------------------- */
+
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  height: calc(100vh - 56px); /* full height minus topbar */
+  overflow: hidden;
+}
+
+.pos-left {
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-right: 1px solid #a3a3a3;
+}
+
+.pos-right {
+  padding: 1.5rem;
+  overflow-y: auto;
+  background-color: #fafafa;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Section Titles
+   ------------------------------------------------------- */
+
+.pos-section {
+  margin-bottom: 2rem;
+}
+
+.pos-section__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #000000;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Scan Row
+   ------------------------------------------------------- */
+
+.pos-scan-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pos-scan-input {
+  flex: 1;
+  font-size: 1rem;
+}
+
+.pos-camera-row {
+  margin-bottom: 0.75rem;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Camera Viewfinder
+   ------------------------------------------------------- */
+
+.pos-camera {
+  border: 1px solid #a3a3a3;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#cameraViewport {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+#cameraViewport video,
+#cameraViewport canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Item Preview (after scan)
+   ------------------------------------------------------- */
+
+.pos-item-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #000000;
+  padding: 0.85rem 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pos-item-preview__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pos-item-preview__name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pos-item-preview__price {
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.pos-item-preview__stock {
+  font-size: 0.75rem;
+  color: #a3a3a3;
+}
+
+.pos-item-preview__add {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pos-qty-input {
+  width: 70px;
+  text-align: center;
+}
+
+.pos-lookup-error {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: #cc0000;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #cc0000;
+  background-color: #fff5f5;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Stats Grid
+   ------------------------------------------------------- */
+
+.pos-stats-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Cart
+   ------------------------------------------------------- */
+
+.pos-cart-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #000000;
+}
+
+.pos-cart-header .pos-section__title {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pos-cart-items {
+  flex: 1;
+  min-height: 120px;
+  border: 1px solid #a3a3a3;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-y: auto;
+  max-height: 280px;
+}
+
+.pos-cart-empty {
+  color: #a3a3a3;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* --- Cart Line Item --- */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.35rem;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cart-item:last-child { border-bottom: none; }
+
+.cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item__name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item__price {
+  font-size: 0.72rem;
+  color: #a3a3a3;
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.cart-item__qty {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.cart-item__subtotal {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Totals
+   ------------------------------------------------------- */
+
+.pos-totals {
+  border-top: 1px solid #a3a3a3;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pos-totals__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.pos-totals__row--total {
+  font-size: 1rem;
+  font-weight: 700;
+  border-top: 1px solid #000000;
+  padding-top: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.pos-discount-input {
+  width: 100px;
+  text-align: right;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pos-change {
+  font-size: 0.82rem;
+  color: #000000;
+  margin-top: 0.3rem;
+}
+
+.pos-checkout-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.85rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: POS — Receipt (modal)
+   ------------------------------------------------------- */
+
+.modal--receipt {
+  max-width: 480px;
+}
+
+.receipt {
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.receipt__header {
+  text-align: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed #a3a3a3;
+  padding-bottom: 0.75rem;
+}
+
+.receipt__store {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.receipt__no, .receipt__date, .receipt__cashier {
+  font-size: 0.75rem;
+  color: #555;
+  margin-top: 0.2rem;
+}
+
+.receipt__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.receipt__table th,
+.receipt__table td {
+  padding: 0.3rem 0.2rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.receipt__table th {
+  text-align: left;
+  font-size: 0.7rem;
+  color: #a3a3a3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.receipt__totals {
+  border-top: 1px dashed #a3a3a3;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.receipt__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.receipt__row--total {
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-top: 1px solid #000000;
+  padding-top: 0.25rem;
+  margin-top: 0.15rem;
+}
+
+.receipt__footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #a3a3a3;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #a3a3a3;
+}
+
+/* -------------------------------------------------------
+   SPRINT 2: Responsive — POS stacks on small screens
+   ------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .pos-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pos-left {
+    border-right: none;
+    border-bottom: 1px solid #a3a3a3;
+  }
+}
